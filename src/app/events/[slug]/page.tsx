@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, CalendarDays, MapPin, Ticket, Users, Sparkles } from "lucide-react";
+import { ArrowLeft, CalendarClock, CalendarDays, MapPin, Ticket, Users, Sparkles } from "lucide-react";
 import { EventAction, EventArt, EventCard, EventPoster } from "@/components/events";
 import { JoinTheJourney } from "@/components/sections";
 import { ArrowLink, Container, Eyebrow } from "@/components/ui";
@@ -36,6 +36,9 @@ export default async function EventPage({ params }: { params: Promise<{ slug: st
     },
     { icon: MapPin, label: "Location", value: event.location ?? "To be announced" },
     ...(event.fee ? [{ icon: Ticket, label: "Registration fee", value: event.fee }] : []),
+    ...(event.applicationsClose
+      ? [{ icon: CalendarClock, label: "Applications close", value: formatEventDate(event.applicationsClose) }]
+      : []),
     ...(event.audience ? [{ icon: Users, label: "Who it's for", value: event.audience }] : []),
     ...(event.format ? [{ icon: Sparkles, label: "Format", value: event.format }] : []),
   ];

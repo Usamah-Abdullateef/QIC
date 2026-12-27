@@ -1,6 +1,5 @@
 import type { StaticImageData } from "next/image";
 import qrdPoster from "@/assets/events/quran-revision-day-poster.jpg";
-import qrdPosterLandscape from "@/assets/events/quran-revision-day-poster-landscape.jpg";
 import noorPoster from "@/assets/events/noor-workshop-poster.jpg";
 import shaykhAshiq from "@/assets/speakers/kazi-ashiqur-rahman.jpg";
 import shaykhAnisul from "@/assets/speakers/syed-anisul-haque.jpg";
@@ -28,6 +27,8 @@ export type QicEvent = {
   location?: string;
   /** e.g. "₦5,000". */
   fee?: string;
+  /** Last day to apply, ISO date (YYYY-MM-DD). */
+  applicationsClose?: string;
   audience?: string;
   format?: string;
   speakers?: { name: string; role?: string; photo?: StaticImageData }[];
@@ -56,28 +57,30 @@ export const events: QicEvent[] = [
     description: [
       "The hardest part of hifz isn't memorising new pages. It's holding onto what you've already completed.",
       "Life gets busy, routines break down, and revision often gets pushed to the background. Quran Revision Day was created to give you a quiet, structured environment to reset, reconnect and test your retention alongside fellow students.",
-      "Whether you're aiming to review 5, 7.5, 15 or the full 30 ajzaa, there is a circle built for you. Step into a dedicated space designed purely for active review.",
+      "Whether you're aiming to review 5, 10, 15 or the full 30 ajzaa, there is a circle built for you. Step into a dedicated space designed purely for active review.",
+      "Your registration includes food and refreshments, along with gifts and certificates for all participants. Guest scholars will also be there on the day.",
+      "Male teachers are needed to listen to participants. To help, volunteer or sponsor, email qrdnigeria@gmail.com or WhatsApp +44 7864 710496.",
       "The event has its own dedicated website, where you'll find the full programme, registration details and the latest updates.",
     ],
     status: "upcoming",
     date: "2027-01-23",
-    time: "6am – 7:45pm",
+    time: "6am – 9pm",
     location: "Lagos State Secretariat Mosque, Ikeja, Lagos",
     fee: "₦5,000",
+    applicationsClose: "2027-01-15",
     audience: "Brothers only: Quran memorisers and those currently memorising",
-    format: "In-person revision circles for 5, 7.5, 15 and 30 ajzaa",
+    format: "In-person revision circles for 5, 10, 15 and 30 ajzaa",
     website: { href: QURAN_REVISION_DAY_URL, label: "Visit Event Website" },
     poster: {
-      landscape: qrdPosterLandscape,
       portrait: qrdPoster,
-      alt: "Quran Revision Day 2027 poster: 23 January 2027, 6am to 9pm, at Alausa Secretariat Mosque, Ikeja, Lagos. Categories of 5, 10, 15 and 30 ajzaa. Registration fee ₦5,000 at qrdnigeria.com. Brothers only. Brought to you by QIC.",
+      alt: "Quran Revision Day, Nigeria poster: Saturday 23 January 2027, 6am to 9pm. Categories of 5, 10, 15 and 30 ajzaa. Registration fee ₦5,000. Applications close 15 January 2027 at qrdnigeria.com. Brought to you by QIC.",
     },
     featured: true,
   },
   {
     slug: "noor-workshop",
     name: "Noor Workshop",
-    tagline: "Barnaamaj × QIC",
+    tagline: "Existing With The Quran, by Barnaamaj × QIC",
     summary:
       "An intimate pre-Ramadan workshop to help you build a deeper, more practical relationship with the Quran, with scholars from the UK and Nigeria. Only 200 seats.",
     description: [
