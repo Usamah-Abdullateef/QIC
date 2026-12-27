@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, CalendarDays, MapPin, Ticket, Users, Sparkles } from "lucide-react";
@@ -93,7 +94,7 @@ export default async function EventPage({ params }: { params: Promise<{ slug: st
                   </div>
                   {event.website && (
                     <p className="mt-3 text-center text-xs text-ink-muted">
-                      Registration and full programme on the event website.
+                      Registration and full details on the event website.
                     </p>
                   )}
                 </div>
@@ -109,9 +110,20 @@ export default async function EventPage({ params }: { params: Promise<{ slug: st
           {event.speakers && event.speakers.length > 0 ? (
             <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
               {event.speakers.map((s) => (
-                <li key={s.name} className="rounded-2xl border border-line bg-white/60 p-6">
-                  <p className="font-display text-xl text-ink">{s.name}</p>
-                  {s.role && <p className="mt-1 text-sm text-ink-muted">{s.role}</p>}
+                <li key={s.name} className="overflow-hidden rounded-2xl border border-line bg-white/60">
+                  {s.photo && (
+                    <Image
+                      src={s.photo}
+                      alt=""
+                      placeholder="blur"
+                      className="h-auto w-full"
+                      sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+                    />
+                  )}
+                  <div className="p-6">
+                    <p className="font-display text-xl text-ink">{s.name}</p>
+                    {s.role && <p className="mt-1 text-sm text-ink-muted">{s.role}</p>}
+                  </div>
                 </li>
               ))}
             </ul>

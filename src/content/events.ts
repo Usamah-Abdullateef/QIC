@@ -2,6 +2,8 @@ import type { StaticImageData } from "next/image";
 import qrdPoster from "@/assets/events/quran-revision-day-poster.jpg";
 import qrdPosterLandscape from "@/assets/events/quran-revision-day-poster-landscape.jpg";
 import noorPoster from "@/assets/events/noor-workshop-poster.jpg";
+import shaykhAshiq from "@/assets/speakers/kazi-ashiqur-rahman.jpg";
+import shaykhAnisul from "@/assets/speakers/syed-anisul-haque.jpg";
 
 // QIC events. To add an event, add an entry to `events`; it gets a card on
 // the Events page and its own page at /events/<slug>.
@@ -28,7 +30,7 @@ export type QicEvent = {
   fee?: string;
   audience?: string;
   format?: string;
-  speakers?: { name: string; role?: string }[];
+  speakers?: { name: string; role?: string; photo?: StaticImageData }[];
   /** Dedicated event website. When set, the QIC page acts as a gateway to it. */
   website?: { href: string; label: string };
   /** Path under /public. Without one, a branded artwork panel is shown. */
@@ -42,6 +44,7 @@ export type QicEvent = {
 };
 
 const QURAN_REVISION_DAY_URL = "https://www.qrdnigeria.com";
+const NOOR_WORKSHOP_URL = "https://bitooqoh.com/explore/noor-workshop";
 
 export const events: QicEvent[] = [
   {
@@ -76,15 +79,31 @@ export const events: QicEvent[] = [
     name: "Noor Workshop",
     tagline: "Barnaamaj × QIC",
     summary:
-      "200 Muslims. One Quran. One afternoon before Ramadan. A workshop on recitation, reflection and living with the Quran, from Barnaamaj and QIC.",
+      "An intimate pre-Ramadan workshop to help you build a deeper, more practical relationship with the Quran, with scholars from the UK and Nigeria. Only 200 seats.",
     description: [
-      "200 Muslims. One Quran. One afternoon before Ramadan.",
-      "Noor Workshop is an afternoon of recitation, reflection and living with the Quran, brought to you by Barnaamaj and QIC as Ramadan approaches.",
-      "The exact date, venue and registration details will be shared here as soon as they are confirmed.",
+      "Noor Workshop is an intimate pre-Ramadan experience, brought to you by Barnaamaj and QIC, to help you build a deeper, more practical relationship with the Quran.",
+      "Scholars from the UK and Nigeria will lead practical sessions, conversations and reflections on building a Quran routine, reflecting on its meanings and applying its teachings every day.",
+      "You'll leave with a renewed intention for Ramadan and a personal plan to stay connected beyond it. Only 200 seats are available.",
     ],
     status: "upcoming",
-    date: "2027-01",
-    format: "Afternoon workshop for 200 participants",
+    date: "2027-01-24",
+    time: "9am – 3pm",
+    location: "Lagos, Nigeria",
+    fee: "Regular ₦40,000 · Premium ₦70,000",
+    format: "In-person workshop, 200 seats",
+    speakers: [
+      {
+        name: "Shaykh Kazi Ashiqur Rahman (Shaykh Ashiq)",
+        role: "UK-based Imam, Qari, Hafidh and Islamic scholar",
+        photo: shaykhAshiq,
+      },
+      {
+        name: "Shaykh Syed Anisul Haque",
+        role: "Imam and Education Coordinator at East London Mosque & London Muslim Centre, UK",
+        photo: shaykhAnisul,
+      },
+    ],
+    website: { href: NOOR_WORKSHOP_URL, label: "Get Tickets" },
     poster: {
       portrait: noorPoster,
       alt: "Noor Workshop poster, Barnaamaj × QIC: 200 Muslims. One Quran. One afternoon before Ramadan. January 2027.",
